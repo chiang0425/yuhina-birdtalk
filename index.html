@@ -30,6 +30,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mast-in{max-width:1180px;margin:0 auto}
 .mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:0;letter-spacing:.06em}
 .mast p{margin:.7em 0 0;font-size:.95rem;line-height:1.6;opacity:.86;max-width:34em}
+.about{margin-top:14px;max-width:40em}
+.about summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.14);cursor:pointer;font-size:.92rem;list-style:none}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.about[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.mast .about p{font-family:var(--serif);font-size:1rem;line-height:1.9;opacity:.95;margin:1em 0 0;max-width:none}
 .tools{position:sticky;top:0;z-index:5;background:var(--magpie-deep);padding:10px 20px}
 .tools-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .search{flex:1 1 260px;position:relative}
@@ -97,7 +103,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar .ttl{flex:1;min-width:0;padding-left:6px;line-height:1.2}
 .bar .ttl b{display:block;font-family:var(--serif);font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .ttl small{font-size:.76rem;opacity:.8;font-variant-numeric:tabular-nums}
-.bar .ic{width:38px;height:38px;border-radius:50%;font-size:1.3rem;line-height:1}
+.bar .ic{width:38px;height:38px;border-radius:50%;font-size:1.3rem;line-height:1;display:grid;place-items:center;flex:none}
 .bar .ic:hover,.bar .pct:hover{background:rgba(255,255,255,.14)}
 .bar .pct{height:38px;min-width:52px;border-radius:19px;font-size:.84rem;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.bar .pct,.bar .ttl .iss{display:none}}
@@ -123,6 +129,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <header class="mast"><div class="mast-in">
     <h1>大家來說鳥</h1>
     <p>台北市野鳥學會《冠羽》月刊鳥類專題，2010 至 2022 年研究組義工讀書會的討論整理，全 110 篇、1,355 頁，依臺灣鳥類名錄的分類順序排列。</p>
+    <details class="about">
+      <summary>關於這份合輯</summary>
+      <p>「大家來說鳥」為台北鳥會 2010 年開展至 2022 年的讀書會，每月固定於台北鳥會會館舉行。讀書會每月會選定一個鳥科，由一位志工主講，主要參考資料包含 Clements Checklist、Macaulay Library、Handbook of the Birds of the World 及 HBW Alive。</p>
+      <p>歷經十載有餘，志工群累積分享達 111 科，含括 32 科台灣本土無紀錄之科別，鑒於鳥類研究日新月異，部分科別有進行第二次甚至第三次。每月讀書會資料，會於隔月台北鳥會出版之《冠羽》月刊刊登。</p>
+      <p>本合輯之誕生，歸功於全體志工不吝付出，於無數夜晚沉浸原文、汲取新知；亦深深感謝馮雙女士長年的默默耕耘，悉心整理每一份紙本紀錄，方能集結成冊，為鳥類知識留下厚重而珍貴的印記。</p>
+    </details>
   </div></header>
   <div class="tools"><div class="tools-in">
     <label class="search"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="找科名，或搜尋內文，例如「領角鴞」" aria-label="搜尋科名或內文"><button id="qx" hidden aria-label="清除搜尋">×</button></label>
@@ -151,6 +163,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="bar">
     <button class="home" id="home" title="回目錄（Esc）">‹ 目錄</button>
     <div class="ttl"><b id="rt"></b><small id="rs"></small></div>
+    <button class="ic" id="zf" aria-label="符合螢幕寬度" title="符合螢幕寬度（W）"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16M21 4v16M7 12h10M10 8l-4 4 4 4M14 8l4 4-4 4"/></svg></button>
     <button class="ic" id="zo" aria-label="縮小">−</button>
     <button class="pct" id="zr" title="恢復成符合寬度">100%</button>
     <button class="ic" id="zi" aria-label="放大">＋</button>
@@ -286,6 +299,8 @@ $('#mSave').onclick=async()=>{const b=$('#mSave'),a=cur;let ok=0;b.disabled=true
   b.textContent=ok===a.n?'已存好，離線也能讀':`只存到 ${ok} / ${a.n} 頁，請連網後再試`;setTimeout(()=>{b.textContent='把這篇存到裝置上';b.disabled=false},4000)};
 $('#reader').addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').hidden=true});
 $('#zi').onclick=()=>setZoom(z*1.25);$('#zo').onclick=()=>setZoom(z/1.25);$('#zr').onclick=()=>setZoom(1);
+function fitW(){setZoom((S.clientWidth-16)/bw);S.scrollLeft=0}
+$('#zf').onclick=fitW;
 S.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=S.getBoundingClientRect();setZoom(z*Math.exp(-e.deltaY*.012),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 /* 雙指縮放 */
 let pin=null,raf=0;
@@ -300,7 +315,7 @@ S.addEventListener('click',e=>{if(e.target.closest('button'))return;const now=Da
   if(now-lastTap<320&&Math.abs(e.clientX-lx)<30&&Math.abs(e.clientY-ly)<30){setZoom(z>1.05?1:2.2,e.clientX-r.left,e.clientY-r.top);lastTap=0}else{lastTap=now;lx=e.clientX;ly=e.clientY}});
 addEventListener('keydown',e=>{if($('#reader').hidden){if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}return}
   if(e.key==='Escape'){if(!$('#menu').hidden)$('#menu').hidden=true;else home()}
-  else if(e.key==='+'||e.key==='=')setZoom(z*1.25);else if(e.key==='-')setZoom(z/1.25);else if(e.key==='0')setZoom(1)});
+  else if(e.key==='+'||e.key==='=')setZoom(z*1.25);else if(e.key==='-')setZoom(z/1.25);else if(e.key==='0')setZoom(1);else if(e.key==='w'||e.key==='W')fitW()});
 let rsT;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(cur){const p=curP;fitBase();S.scrollTop=pageEls[p-1].offsetTop-8}},150)});
 
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;d.arts.forEach(a=>byId[a.id]=a);renderList();renderResume();tocReady=true;route()})
